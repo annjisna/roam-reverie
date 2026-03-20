@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roam & Reverie — Curated Travel, Effortlessly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ── PALETTE ── */
+    --blush:       #e8b4b8;   /* soft blush pink */
+    --blush-deep:  #d4848a;   /* deeper rose */
+    --blush-pale:  #f5dfe1;   /* very pale blush */
+    --sage:        #8aaa8c;   /* sage green */
+    --sage-deep:   #5f7d62;   /* deeper sage */
+    --sage-pale:   #c8dbc9;   /* pale sage */
+    --taupe:       #b5a396;   /* soft taupe */
+    --taupe-dark:  #7a6a5e;   /* deeper taupe */
+    --cream:       #faf5ef;   /* warm cream */
+    --cream-deep:  #f0e8dc;   /* deeper cream */
+    --ink:         #3a2e28;   /* warm dark brown for text */
+    --ink-light:   #6b5c53;   /* softer body text */
+    --white:       #fdfaf7;   /* off-white */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(250,245,239,0.97) 0%, rgba(250,245,239,0) 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 400; letter-spacing: 0.06em;
+    color: var(--sage-deep);
+  }
+  .nav-logo span { font-style: italic; color: var(--blush-deep); }
+
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--taupe-dark); text-decoration: none; font-size: 0.8rem;
+    letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--blush-deep); }
+
+  .nav-cta {
+    background: transparent; border: 1px solid var(--blush-deep);
+    color: var(--blush-deep); padding: 10px 24px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--blush-deep); color: var(--white); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; display: grid; place-items: center;
+    position: relative; overflow: hidden;
+    padding: 100px 60px 60px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 75% 30%, rgba(232,180,184,0.35) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 70% at 15% 75%, rgba(138,170,140,0.22) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 50% at 50% 100%, rgba(181,163,150,0.2) 0%, transparent 50%),
+      linear-gradient(160deg, #faf5ef 0%, #f5e8e9 40%, #edf3ee 100%);
+  }
+
+  .hero-lines {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .hero-lines::before {
+    content: ''; position: absolute; top: -200px; right: -100px;
+    width: 700px; height: 700px;
+    border: 1px solid rgba(232,180,184,0.3); border-radius: 50%;
+    animation: slowSpin 40s linear infinite;
+  }
+  .hero-lines::after {
+    content: ''; position: absolute; top: -100px; right: 0;
+    width: 500px; height: 500px;
+    border: 1px solid rgba(138,170,140,0.2); border-radius: 50%;
+    animation: slowSpin 30s linear infinite reverse;
+  }
+  @keyframes slowSpin { to { transform: rotate(360deg); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 900px; text-align: center;
+    animation: fadeUp 1.2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 16px;
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--sage-deep); margin-bottom: 32px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; width: 40px; height: 1px; background: var(--sage-deep); opacity: 0.4;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 300; line-height: 1.0;
+    letter-spacing: -0.01em; margin-bottom: 28px;
+    color: var(--ink);
+  }
+  .hero-title em { font-style: italic; color: var(--blush-deep); }
+
+  .hero-sub {
+    font-size: 1.05rem; line-height: 1.7; color: var(--ink-light);
+    max-width: 560px; margin: 0 auto 52px; font-weight: 300;
+  }
+
+  .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--blush-deep); color: var(--white);
+    border: none; padding: 16px 44px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--sage-deep); opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-primary:hover::after { opacity: 1; }
+
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    border: 1px solid rgba(58,46,40,0.3); padding: 16px 44px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    letter-spacing: 0.18em; text-transform: uppercase; font-weight: 400;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--ink); background: rgba(58,46,40,0.05); }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid rgba(138,170,140,0.3);
+    border-bottom: 1px solid rgba(138,170,140,0.3);
+    padding: 18px 0; background: rgba(138,170,140,0.08);
+  }
+  .marquee-track {
+    display: flex; white-space: nowrap; animation: marquee 30s linear infinite;
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 32px; padding: 0 40px;
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--sage-deep); opacity: 0.9;
+  }
+  .marquee-dot { width: 4px; height: 4px; background: var(--blush-deep); border-radius: 50%; opacity: 0.6; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ── HOW IT WORKS ── */
+  #how {
+    padding: 120px 60px;
+    background: var(--cream-deep);
+    color: var(--ink);
+  }
+
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--sage-deep); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--sage-deep); opacity: 0.4; }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 300;
+    line-height: 1.1; margin-bottom: 80px; max-width: 600px;
+    color: var(--ink);
+  }
+  .section-title em { font-style: italic; color: var(--blush-deep); }
+
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 3px;
+  }
+
+  .step-card {
+    background: var(--cream); padding: 48px 36px;
+    position: relative; overflow: hidden; transition: transform 0.3s;
+    border-top: 3px solid transparent;
+  }
+  .step-card:nth-child(1) { border-top-color: var(--blush); }
+  .step-card:nth-child(2) { border-top-color: var(--sage); }
+  .step-card:nth-child(3) { border-top-color: var(--taupe); }
+  .step-card:nth-child(4) { border-top-color: var(--blush-deep); }
+  .step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(181,163,150,0.2); }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300; line-height: 1;
+    color: rgba(58,46,40,0.05); position: absolute; top: 20px; right: 28px;
+  }
+  .step-icon { font-size: 1.8rem; margin-bottom: 24px; display: block; }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; margin-bottom: 14px; color: var(--ink);
+  }
+  .step-desc { font-size: 0.88rem; line-height: 1.75; color: var(--ink-light); font-weight: 300; }
+
+  /* ── FORM SECTION ── */
+  #plan {
+    padding: 120px 60px;
+    background: linear-gradient(150deg, #f9eef0 0%, #f0ede8 40%, #ebf2ec 100%);
+    position: relative; overflow: hidden;
+  }
+  #plan::before {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 1px; height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--blush));
+  }
+
+  .form-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    max-width: 1100px; margin: 0 auto; align-items: start;
+  }
+
+  .form-intro .section-title { color: var(--ink); }
+  .form-intro .section-title em { color: var(--blush-deep); }
+
+  .form-intro-body {
+    font-size: 0.92rem; line-height: 1.8; color: var(--ink-light); font-weight: 300; margin-bottom: 40px;
+  }
+
+  .form-promise { display: flex; flex-direction: column; gap: 16px; }
+  .promise-item { display: flex; align-items: flex-start; gap: 14px; }
+  .promise-icon {
+    width: 36px; height: 36px; border: 1px solid rgba(138,170,140,0.4);
+    background: rgba(138,170,140,0.08);
+    display: grid; place-items: center; font-size: 1rem; flex-shrink: 0;
+    border-radius: 50%;
+  }
+  .promise-text { font-size: 0.83rem; color: var(--ink-light); line-height: 1.6; font-weight: 300; }
+  .promise-text strong { color: var(--ink); font-weight: 500; }
+
+  /* The Form */
+  .trip-form {
+    background: var(--white);
+    border: 1px solid rgba(181,163,150,0.25);
+    padding: 52px 44px;
+    box-shadow: 0 20px 60px rgba(181,163,150,0.15);
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; color: var(--sage-deep);
+    margin-bottom: 36px; letter-spacing: 0.02em;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+
+  .field label {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--taupe-dark); opacity: 0.9;
+  }
+
+  .field input, .field select, .field textarea {
+    background: var(--cream); border: 1px solid rgba(181,163,150,0.4);
+    color: var(--ink); padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 300;
+    outline: none; transition: border-color 0.3s; width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--sage); background: var(--white);
+  }
+  .field input::placeholder, .field textarea::placeholder { color: rgba(107,92,83,0.4); }
+  .field select option { background: var(--white); color: var(--ink); }
+  .field textarea { resize: vertical; min-height: 90px; }
+
+  .vibe-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px;
+  }
+  .vibe-btn {
+    padding: 12px 8px; text-align: center;
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--cream-deep); border: 1px solid rgba(181,163,150,0.3);
+    color: var(--ink-light); cursor: pointer; transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .vibe-btn:hover, .vibe-btn.active {
+    background: var(--blush-pale); border-color: var(--blush-deep); color: var(--blush-deep);
+  }
+
+  .budget-slider-wrap { margin-bottom: 28px; }
+  .budget-display {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px;
+  }
+  .budget-amount {
+    font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--sage-deep); font-weight: 300;
+  }
+  .budget-label { font-size: 0.7rem; color: var(--taupe-dark); text-transform: uppercase; letter-spacing: 0.12em; }
+
+  input[type=range] {
+    -webkit-appearance: none; width: 100%; height: 2px;
+    background: var(--sage-pale); outline: none; cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 18px; height: 18px;
+    background: var(--sage-deep); border-radius: 50%; cursor: pointer;
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 1px var(--sage-pale);
+  }
+
+  .submit-btn {
+    width: 100%; padding: 18px;
+    background: var(--sage-deep); color: var(--white);
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+    letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500;
+    transition: all 0.3s; position: relative; overflow: hidden; margin-top: 8px;
+  }
+  .submit-btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--blush-deep); transform: translateX(-100%); transition: transform 0.4s ease;
+  }
+  .submit-btn:hover::before { transform: translateX(0); }
+  .submit-btn span { position: relative; z-index: 1; }
+
+  /* ── SUCCESS STATE ── */
+  .success-state { display: none; text-align: center; padding: 60px 20px; }
+  .success-icon { font-size: 3rem; margin-bottom: 20px; }
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; color: var(--sage-deep); font-weight: 300; margin-bottom: 14px;
+  }
+  .success-body { font-size: 0.9rem; color: var(--ink-light); line-height: 1.7; }
+
+  /* ── DESTINATIONS ── */
+  #destinations {
+    padding: 120px 60px;
+    background: var(--white); color: var(--ink);
+  }
+
+  .destinations-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px; flex-wrap: wrap; gap: 20px;
+  }
+
+  .dest-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px; gap: 4px;
+  }
+  .dest-card { position: relative; overflow: hidden; cursor: pointer; }
+  .dest-card.tall { grid-row: span 2; }
+  .dest-img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease; filter: brightness(0.8);
+  }
+  .dest-card:hover .dest-img { transform: scale(1.06); }
+  .dest-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(58,46,40,0.65) 0%, transparent 50%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 28px;
+  }
+  .dest-tag {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--blush-pale); margin-bottom: 8px;
+  }
+  .dest-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: white; font-weight: 300; line-height: 1.1;
+  }
+  .dest-card.tall .dest-name { font-size: 2.4rem; }
+  .dest-sub { font-size: 0.78rem; color: rgba(255,255,255,0.7); margin-top: 6px; }
+
+  /* ── GIFT SECTION (overrides inline) ── */
+  .gift-card-blush  { background: rgba(232,180,184,0.15); border: 1px solid rgba(212,132,138,0.25); }
+  .gift-card-sage   { background: rgba(138,170,140,0.12); border: 1px solid rgba(95,125,98,0.2); }
+  .gift-card-taupe  { background: rgba(181,163,150,0.15); border: 1px solid rgba(122,106,94,0.2); }
+  .gift-card-title  { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--ink); margin-bottom:12px; }
+  .gift-card-body   { font-size:0.88rem; color:var(--ink-light); line-height:1.75; font-weight:300; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 80px 60px 40px;
+    background: var(--ink);
+    color: var(--cream);
+    border-top: none;
+  }
+
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px;
+  }
+
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--blush-pale); font-weight: 300; margin-bottom: 16px;
+  }
+  .footer-brand-desc { font-size: 0.85rem; color: rgba(245,223,225,0.65); line-height: 1.7; max-width: 280px; font-weight: 300; }
+
+  .footer-col-title {
+    font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--sage-pale); margin-bottom: 24px;
+  }
+
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 12px; }
+  .footer-links a { color: rgba(245,223,225,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--blush-pale); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(245,223,225,0.1);
+    padding-top: 28px; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-copy { font-size: 0.78rem; color: rgba(245,223,225,0.3); }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem; font-style: italic; color: var(--sage-pale); opacity: 0.7;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    #hero { padding: 100px 24px 60px; }
+    #how, #plan, #destinations, #gift, footer { padding-left: 24px; padding-right: 24px; }
+    .form-layout { grid-template-columns: 1fr; gap: 60px; }
+    .dest-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .dest-card.tall { grid-row: span 1; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    .vibe-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Roam &amp; <span>Reverie</span></div>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#gift">Give as a Gift</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('plan').scrollIntoView({behavior:'smooth'})">Plan My Trip</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Deeply Personal Travel Curation</div>
+    <h1 class="hero-title">
+      The trip they'll<br>
+      never <em>forget</em>
+    </h1>
+    <p class="hero-sub">No tourist traps. No cookie-cutter itineraries. Just obsessively researched, deeply personal travel — planned by someone who lives for this. Give the gift of a journey that feels like it was made for exactly one person.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('plan').scrollIntoView({behavior:'smooth'})">Plan My Journey</button>
+      <button class="btn-outline" onclick="document.getElementById('gift').scrollIntoView({behavior:'smooth'})">Give as a Gift ✦</button>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <!-- duplicated for seamless loop -->
+    <span class="marquee-item">Amalfi Coast <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kyoto <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Patagonia <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Maldives <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Marrakech <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Santorini <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Bali <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Iceland <span class="marquee-dot"></span></span>
+    <span class="marquee-item">New Zealand <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Peru <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Safari Kenya <span class="marquee-dot"></span></span>
+    <span class="marquee-item">French Riviera <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Amalfi Coast <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Kyoto <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Patagonia <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Maldives <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Marrakech <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Santorini <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Bali <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Iceland <span class="marquee-dot"></span></span>
+    <span class="marquee-item">New Zealand <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Peru <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Safari Kenya <span class="marquee-dot"></span></span>
+    <span class="marquee-item">French Riviera <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">The Process</div>
+  <h2 class="section-title">
+    Extraordinary trips begin with <em>extraordinary</em> listening
+  </h2>
+  <div class="steps-grid reveal">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <span class="step-icon">💬</span>
+      <div class="step-title">Tell Us Everything</div>
+      <p class="step-desc">Your travel personality, past trips you loved, hidden passions, morning habits, deal-breakers. The more we know, the more uncanny the result.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <span class="step-icon">🔍</span>
+      <div class="step-title">We Go Deep</div>
+      <p class="step-desc">No algorithms. A real human obsessively researches niche stays, off-menu experiences, local insiders, and places that don't show up on page one of Google.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <span class="step-icon">✦</span>
+      <div class="step-title">Your Plan Arrives</div>
+      <p class="step-desc">A beautifully crafted, day-by-day itinerary lands in your inbox — complete with the why behind every choice and insider tips you won't find anywhere else.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <span class="step-icon">✈</span>
+      <div class="step-title">Just Show Up</div>
+      <p class="step-desc">Everything is thought through. You simply arrive and experience. The magic is waiting — we just made sure you'd find it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN FORM -->
+<section id="plan">
+  <div class="form-layout">
+    <!-- Left intro -->
+    <div class="form-intro reveal">
+      <div class="section-label" style="color:var(--sage-deep)">The Brief</div>
+      <h2 class="section-title" style="color:var(--cream)">
+        The more you share, the more <em>extraordinary</em> the result
+      </h2>
+      <p class="form-intro-body">
+        We don't do generic. Every itinerary we build is crafted around one person — their curiosity, their pace, their version of joy. This isn't a booking engine. It's a conversation with someone who genuinely loves finding the places most travelers never see.
+      </p>
+      <div class="form-promise">
+        <div class="promise-item">
+          <div class="promise-icon">🎁</div>
+          <div class="promise-text"><strong>Perfect as a gift</strong> — give someone the journey they've always wanted but never had time to plan.</div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-icon">🔍</div>
+          <div class="promise-text"><strong>Niche & off-the-beaten-path</strong> — we specialize in places that don't make the listicles. Hidden, local, unforgettable.</div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-icon">⚡</div>
+          <div class="promise-text"><strong>48-hour turnaround</strong> — your complete, curated plan delivered within two days.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right form -->
+    <div class="trip-form reveal">
+      <div class="form-state" id="formState">
+        <div class="form-title">Tell Us About You</div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your name" id="fieldName">
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" placeholder="you@email.com" id="fieldEmail">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Where are you dreaming of?</label>
+          <input type="text" placeholder="Tokyo, Patagonia, or — surprise me entirely" id="fieldDest">
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Departure Date</label>
+            <input type="date" id="fieldDepart">
+          </div>
+          <div class="field">
+            <label>Return Date</label>
+            <input type="date" id="fieldReturn">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Who's Traveling</label>
+            <select id="fieldTravelers">
+              <option value="">Select...</option>
+              <option>Solo — just me</option>
+              <option>Couple</option>
+              <option>Family (with kids)</option>
+              <option>Group of friends</option>
+              <option>Corporate / Team</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Accommodation Style</label>
+            <select id="fieldStay">
+              <option value="">Select...</option>
+              <option>Boutique & design hotel</option>
+              <option>Luxury resort</option>
+              <option>Private villa or rental</option>
+              <option>Truly unique (treehouse, cave, boat...)</option>
+              <option>Mix it up — surprise me</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Trip vibe -->
+        <div class="field">
+          <label>What Should This Trip Feel Like? (pick all that resonate)</label>
+        </div>
+        <div class="vibe-grid" id="vibeGrid">
+          <button class="vibe-btn" onclick="toggleVibe(this)">🍷 Food & Wine</button>
+          <button class="vibe-btn" onclick="toggleVibe(this)">🏛 Culture & Art</button>
+          <button class="vibe-btn" onclick="toggleVibe(this)">🌿 Nature & Hiking</button>
+          <button class="vibe-btn" onclick="toggleVibe(this)">🏖 Slow & Restful</button>
+          <button class="vibe-btn" onclick="toggleVibe(this)">🏙 City Immersion</button>
+          <button class="vibe-btn" onclick="toggleVibe(this)">🧘 Wellness & Spa</button>
+          <button class="vibe-btn" onclick="toggleVibe(this)">🌙 Nights Out</button>
+          <button class="vibe-btn" onclick="toggleVibe(this)">🚵 Raw Adventure</button>
+          <button class="vibe-btn" onclick="toggleVibe(this)">📸 Photography</button>
+        </div>
+
+        <!-- Budget -->
+        <div class="budget-slider-wrap">
+          <div class="field"><label>Approximate Budget Per Person</label></div>
+          <div class="budget-display">
+            <span class="budget-amount" id="budgetDisplay">$5,000</span>
+            <span class="budget-label">per person</span>
+          </div>
+          <input type="range" min="500" max="50000" step="500" value="5000" id="budgetSlider" oninput="updateBudget(this.value)">
+        </div>
+
+        <!-- NEW: Last best trip + what you're seeking -->
+        <div class="field">
+          <label>Your Best Trip Ever — Tell Us About It</label>
+          <textarea placeholder="Where was it? What made it magical — a meal, a moment, a person you met, a place that stopped you in your tracks? Don't hold back." id="fieldLastTrip" style="min-height:110px;"></textarea>
+        </div>
+
+        <div class="field">
+          <label>What Are You Really Looking to Get From This Trip?</label>
+          <textarea placeholder="Reconnect with someone. Reset your mind. Prove something to yourself. Disappear for a while. Fall in love with the world again. Whatever it is — say it here." id="fieldSeeking" style="min-height:110px;"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Anything Else? (dietary needs, mobility, things you can't stand, secret obsessions)</label>
+          <textarea placeholder="We're building this around you. The small details matter most." id="fieldNotes"></textarea>
+        </div>
+
+        <button class="submit-btn" onclick="submitForm()">
+          <span>Send My Brief — Let's Build This ✦</span>
+        </button>
+      </div>
+
+      <div class="success-state" id="successState">
+        <div class="success-icon">✈️</div>
+        <div class="success-title">Your journey is in good hands</div>
+        <p class="success-body">We've received your brief and we're already obsessing over it. Expect your deeply personal, hand-crafted itinerary within 48 hours.<br><br><em style="color:var(--sage-deep)">The world's best places are waiting. We'll make sure you find them.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="destinations-header">
+    <div>
+      <div class="section-label" style="color:var(--sage-deep)">We Know These Places</div>
+      <h2 class="section-title" style="color:var(--ink)">
+        Beyond the obvious, <em style="color:var(--blush-deep)">always</em>
+      </h2>
+    </div>
+    <p style="max-width:280px;font-size:0.85rem;color:#666;line-height:1.7;font-weight:300;">We've been to every corner. Our favorites aren't always the ones on every travel blog.</p>
+  </div>
+  <div class="dest-grid reveal">
+    <div class="dest-card tall" style="grid-row:span 2;">
+      <img class="dest-img" src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800&q=80" alt="Amalfi Coast">
+      <div class="dest-overlay">
+        <div class="dest-tag">Southern Italy</div>
+        <div class="dest-name">Amalfi<br>Coast</div>
+        <div class="dest-sub">Cliffside villages & azure waters</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <img class="dest-img" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80" alt="Kyoto">
+      <div class="dest-overlay">
+        <div class="dest-tag">Japan</div>
+        <div class="dest-name">Kyoto</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <img class="dest-img" src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=600&q=80" alt="Santorini">
+      <div class="dest-overlay">
+        <div class="dest-tag">Greece</div>
+        <div class="dest-name">Santorini</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <img class="dest-img" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai">
+      <div class="dest-overlay">
+        <div class="dest-tag">UAE</div>
+        <div class="dest-name">Dubai</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <img class="dest-img" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80" alt="Bali">
+      <div class="dest-overlay">
+        <div class="dest-tag">Indonesia</div>
+        <div class="dest-name">Bali</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIFT SECTION -->
+<section id="gift" style="padding:120px 60px; background: linear-gradient(150deg, #f9eef0 0%, #f5ede8 50%, #edf4ee 100%); position:relative; overflow:hidden;">
+  <div style="position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(232,180,184,0.3) 0%,transparent 70%);pointer-events:none;"></div>
+  <div style="position:absolute;bottom:-150px;left:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(138,170,140,0.2) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label" style="color:var(--taupe-dark)">Give the Gift of Travel</div>
+    <h2 class="section-title" style="color:var(--ink);max-width:700px;">
+      The most thoughtful gift you can give someone is a trip they'd <em style="color:var(--blush-deep)">never plan for themselves</em>
+    </h2>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:60px;">
+      <div class="gift-card-blush" style="padding:44px 36px;border-radius:2px;">
+        <div style="font-size:2rem;margin-bottom:20px;">🎁</div>
+        <div class="gift-card-title">For the Person Who Has Everything</div>
+        <p class="gift-card-body">Not another thing — an experience. A journey so well-suited to them it feels like it was dreamed up inside their own mind.</p>
+      </div>
+      <div class="gift-card-sage" style="padding:44px 36px;border-radius:2px;">
+        <div style="font-size:2rem;margin-bottom:20px;">⏰</div>
+        <div class="gift-card-title">For the Busy Person You Love</div>
+        <p class="gift-card-body">They want to travel. They just never have the hours to plan it properly. Give them the time back — and the trip they deserve.</p>
+      </div>
+      <div class="gift-card-taupe" style="padding:44px 36px;border-radius:2px;">
+        <div style="font-size:2rem;margin-bottom:20px;">✨</div>
+        <div class="gift-card-title">For a Milestone Worth Celebrating</div>
+        <p class="gift-card-body">Birthday. Anniversary. Graduation. A new chapter. Some moments deserve a journey, not just a card.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:var(--ink-light);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;">
+        "You can give someone a bottle of wine. Or you can give them a table at a restaurant they'll talk about for years. We do the latter — but for entire journeys."
+      </p>
+      <button class="btn-primary" onclick="document.getElementById('plan').scrollIntoView({behavior:'smooth'})">Give This Gift</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Roam &amp; Reverie</div>
+      <p class="footer-brand-desc">Obsessively curated travel plans for people who want extraordinary experiences — and the wisdom to know they can't plan it alone.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Personal Trip Planning</a></li>
+        <li><a href="#">Gift an Itinerary</a></li>
+        <li><a href="#">Honeymoons</a></li>
+        <li><a href="#">Family Adventures</a></li>
+        <li><a href="#">Solo Travel</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Destinations</div>
+      <ul class="footer-links">
+        <li><a href="#">Europe</a></li>
+        <li><a href="#">Asia Pacific</a></li>
+        <li><a href="#">Americas</a></li>
+        <li><a href="#">Africa &amp; Safari</a></li>
+        <li><a href="#">Middle East</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Travel Stories</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Roam &amp; Reverie. All rights reserved.</span>
+    <span class="footer-tagline">"The world is a book. Let us write your chapters."</span>
+  </div>
+</footer>
+
+<script>
+  function toggleVibe(btn) { btn.classList.toggle('active'); }
+
+  function updateBudget(val) {
+    document.getElementById('budgetDisplay').textContent = '$' + parseInt(val).toLocaleString();
+  }
+
+  function submitForm() {
+    const name  = document.getElementById('fieldName').value.trim();
+    const email = document.getElementById('fieldEmail').value.trim();
+    if (!name || !email) {
+      alert('Please enter your name and email to get started.');
+      return;
+    }
+    document.getElementById('formState').style.display = 'none';
+    const s = document.getElementById('successState');
+    s.style.display = 'block';
+    s.style.animation = 'fadeUp 0.6s ease both';
+    window.scrollTo({ top: document.getElementById('plan').offsetTop - 80, behavior: 'smooth' });
+  }
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
